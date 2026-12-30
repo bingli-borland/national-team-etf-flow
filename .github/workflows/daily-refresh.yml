@@ -88,7 +88,7 @@ jobs:
             git commit -m "chore: 每日自动刷新国家队ETF净买卖报表 ($(date +%F\ %T) 北京+8)"
             # 推送失败(他方先推送/网络抖动)时拉取重基后重试, 冲突时保留本次生成的结果
             for i in 1 2 3 4; do
-              if git pull --rebase --autostash -X ours origin main >/dev/null 2>&1 && git push; then
+              if git pull --rebase --autostash -X ours origin dev >/dev/null 2>&1 && git push; then
                 echo "已推送(第 $i 次尝试)"
                 break
               fi

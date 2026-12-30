@@ -28,7 +28,7 @@ try {
     if ($LASTEXITCODE -ne 0) { Log "commit failed"; exit 0 }
     $env:GIT_TERMINAL_PROMPT = "0"
     $url = "https://x-access-token:$tok@github.com/bingli-borland/national-team-etf-flow.git"
-    git -c credential.helper= push $url main 2>$null
+    git -c credential.helper= push $url dev 2>$null
     if ($LASTEXITCODE -eq 0) { Log "pushed to GitHub" } else { Log "push failed (network?)" }
   }
 } finally {

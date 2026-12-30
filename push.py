@@ -11,7 +11,7 @@
 import base64, hashlib, json, os, re, subprocess, sys, time, requests
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-BRANCH = "main"
+BRANCH = "dev"
 SKIP = 50 * 1024 * 1024      # 单文件 >50MB 不上传(API blob 限制)
 
 
@@ -99,7 +99,7 @@ def api_push(files, msg):
 def main():
     files = sys.argv[1:]
     if not files:
-        try:      # 先把 origin/main 对齐远端真实最新, 否则陈旧的引用会把本地旧文件误判为"改动"而覆盖远端新数据
+        try:      # 先把 origin/dev 对齐远端真实最新, 否则陈旧的引用会把本地旧文件误判为"改动"而覆盖远端新数据
             git("update-ref", "refs/remotes/origin/" + BRANCH, remote_head())
         except Exception as e:
             print("同步远端引用失败(按本地引用继续): %s" % str(e)[:70])
